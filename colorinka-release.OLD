@@ -1,0 +1,2 @@
+keytool -genkey -v -keystore colorinka-release.keystore -alias colorinka ^
+ -keyalg RSA -keysize 2048 -validity 10000

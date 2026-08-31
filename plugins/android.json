@@ -1,0 +1,23 @@
+{
+  "prepare_queue": {
+    "installed": [],
+    "uninstalled": []
+  },
+  "config_munge": {
+    "files": {}
+  },
+  "installed_plugins": {
+    "admob-plus-cordova": {
+      "APP_ID_ANDROID": "ca-app-pub-3630800191137815~5481627979",
+      "PLAY_SERVICES_VERSION": "23.2.0",
+      "PACKAGE_NAME": "com.mphamed.colorinka"
+    },
+    "cordova-plugin-statusbar": {
+      "PACKAGE_NAME": "com.mphamed.colorinka"
+    },
+    "cordova-plugin-tts": {
+      "PACKAGE_NAME": "com.mphamed.colorinka"
+    }
+  },
+  "dependent_plugins": {}
+}

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title></title>
+<meta content="#071028" name="theme-color"/>
+<link href="manifest.webmanifest" rel="manifest"/>
+<link href="styles.css" rel="stylesheet"/>
+<link href="ui/bg.css" rel="stylesheet"/>
+<link href="ui/menu.css" rel="stylesheet"/>
+<link href="ui/side-menu.css" rel="stylesheet"/>
+<link href="ui/fx.css" rel="stylesheet"/>
+<link href="ui/advanced.css" rel="stylesheet"/>
+<link href="ui/shop.css" rel="stylesheet"/>
+<link href="ui/game-effects.css" rel="stylesheet"/>
+<link href="ui/progress.css" rel="stylesheet"/>
+<link href="ui/achievements.css" rel="stylesheet"/>
+<link href="ui/stats.css" rel="stylesheet"/>
+<link href="ui/timer.css" rel="stylesheet"/>
+<link href="manifest.webmanifest" rel="manifest"/> <!--  UPGRADE -->
+<meta content="#0b1020" name="theme-color"/> <!--  UPGRADE -->
+<meta content=" — kid-friendly timed puzzles." name="description"/> <!--  UPGRADE -->
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/> <!--  UPGRADE -->
+<link href="assets/icons/icon-192.png" rel="apple-touch-icon"/> <!--  UPGRADE -->
+<meta content="yes" name="apple-mobile-web-app-capable"/> <!--  UPGRADE -->
+<meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/> <!--  UPGRADE -->
+<style>
+/*  UPGRADE */ 
+#splashOverlay{position:fixed;inset:0;z-index:9999;background:linear-gradient(180deg,#4587FF 0%,#2ED5A2 100%);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:24px}
+#splashOverlay img{width:min(38vh,320px);height:auto;filter:drop-shadow(0 8px 24px rgba(0,0,0,.35))}
+#splashOverlay .brand{font:800 32px/1.2 system-ui,Segoe UI,Roboto,Poppins,sans-serif;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.25)}
+@keyframes fadeOut{to{opacity:0;visibility:hidden}}</style>
+<style>
+/* KIDS PRO UPGRADE: Animated Splash for  */
+#splashOverlay{position:fixed;inset:0;z-index:9999;background:linear-gradient(180deg,#4587FF 0%,#2ED5A2 100%);overflow:hidden;display:grid;place-items:center}
+#splashOverlay .logo{width:min(40vh,340px);height:min(40vh,340px);border-radius:22%;background:url('assets/icons/icon-512.png') center/cover no-repeat;
+  animation: logoPop .8s cubic-bezier(.2,.9,.2,1) both .2s, floatY 2.6s ease-in-out infinite 1.2s;}
+@keyframes logoPop{0%{transform:scale(.7);filter:blur(4px);opacity:0} 60%{transform:scale(1.06);filter:blur(0);opacity:1} 100%{transform:scale(1)}}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+.star{position:absolute;width:10px;height:10px;border-radius:50%;opacity:.95}
+@keyframes starDrift{to{transform:translate(var(--dx),var(--dy)) rotate(180deg);opacity:0}}
+</style>
+<style>
+    /* KIDS PRO UPGRADE: Playful Logo Splash & Menu */
+    #splashOverlay{position:fixed;inset:0;z-index:9999;background:linear-gradient(180deg,#4587FF 0%,#2ED5A2 100%);overflow:hidden;display:grid;place-items:center}
+    #splashOverlay .logo{width:min(42vh,360px);height:min(42vh,360px);background:url('assets/branding/colorinka-logo.png') center/contain no-repeat;
+      animation: logoPop .8s cubic-bezier(.2,.9,.2,1) both .2s, floatY 2.6s ease-in-out infinite 1.2s;}
+    @keyframes logoPop{0%{transform:scale(.7);filter:blur(4px);opacity:0} 60%{transform:scale(1.06);filter:blur(0);opacity:1} 100%{transform:scale(1)}}
+    @keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+    /* Menu brand */
+    #menuBrand{position:absolute;left:50%;transform:translateX(-50%);top:18px;z-index:50;display:none}
+    #menuBrand img{width:140px;height:auto;filter:drop-shadow(0 6px 20px rgba(0,0,0,.3))}
+    </style>
+<style>/* CHEVRONBUSTER: prepaint hide */ body{visibility:hidden}</style>
+<link href="ui/upgrade-header.css" rel="stylesheet"/>
+<link href="ui/mobile.css" rel="stylesheet"/>
+</head>
+<body id="appRoot">
+<div aria-label=" is loading" id="splashOverlay">
+<div aria-label=" logo" class="logo" role="img"></div>
+</div>
+&gt;
+  <div class="toasts" id="toasts"></div>
+<header class="topbar">
+<div class="brand-left">
+<img alt="Colorinka" class="brand-logo" src="assets/icons/logo.png"/>
+</div>
+<div class="toolbar-center">
+</div>
+<div class="spacer-right"></div>
+</header>
+<!-- HOME -->
+<section class="page active" id="homePage">
+<h1 class="title">Choose your mode</h1>
+<div class="menu">
+<button class="menu-btn primary" data-nav="colorPage">🎨 Color Match</button>
+<button class="menu-btn" data-nav="mascotPage">🐾 Mascot Match</button>
+<button class="menu-btn" data-nav="shopPage">🛍️ Shop</button>
+<button class="menu-btn" data-nav="settingsPage">⚙️ Settings</button>
+<button class="menu-btn" data-nav="leaderboardPage">🏆 Leaderboard</button>
+<button class="menu-btn" data-nav="achievementsPage">🏆 Achievements</button><button class="menu-btn" data-nav="albumPage">📒 Album</button></div>
+</section>
+<!-- SETTINGS -->
+<section class="page" id="settingsPage">
+<h2>Settings</h2>
+<div class="grid2">
+<div class="card">
+<div class="row"><label>Duration</label><select class="select" id="duration"><option>30</option><option>45</option><option selected="">60</option></select></div>
+<div class="row"><label>Difficulty</label><select class="select" id="difficulty"><option value="easy">Easy</option><option selected="" value="normal">Normal</option><option value="hard">Hard</option></select></div>
+<div class="row"><label>Theme</label><select class="select" id="theme"><option selected="" value="blue">Blue</option><option value="purple">Purple</option><option value="teal">Teal</option></select></div>
+<div class="row"><label>Voice</label><select class="select" id="voice"><option selected="" value="en">English</option><option value="ar">Arabic</option><option value="off">Off</option></select></div>
+<div class="row"><label>Music Volume</label><input id="volMusic" max="1" min="0" step="0.01" type="range" value="0.18"/></div><div class="row"><label>SFX Volume</label><input id="volSfx" max="1" min="0" step="0.01" type="range" value="0.5"/></div><div class="row"><label>Mute</label><button class="btn subtle" id="btnMute">🔊</button></div></div>
+<div class="card">
+<button class="btn" data-nav="homePage">⬅ Back</button>
+</div>
+</div>
+</section>
+<!-- SHOP -->
+<section class="page" id="shopPage">
+<h2>Shop</h2>
+<div class="coin-balance card"><img alt="Coins" class="coin-icon" src="assets/icons/coin.svg"/><span>Coins</span><b id="coins">0</b></div><div class="shop-grid" id="shopGrid"></div>
+<div class="row center"><button class="btn" data-nav="homePage">⬅ Back</button></div>
+</section>
+<!-- LEADERBOARD -->
+<section class="page" id="leaderboardPage">
+<h2>Leaderboard</h2>
+<ol id="lbList"></ol>
+<div class="row center"><button class="btn" data-nav="homePage">⬅ Back</button></div>
+</section>
+<!-- COLOR GAME -->
+<section class="page" id="colorPage">
+<div class="hud">
+<div>Level: <b id="level">1</b></div>
+<div>Time: <b id="time">0</b>s</div>
+<div>Score: <b id="score">0</b></div>
+<div>Best: <b id="best">0</b></div>
+</div>
+<div id="menuBrand"><img alt="Colorinka" src="assets/branding/colorinka-logo.png"/></div>
+<div class="card playcard">
+<div class="gradient" id="promptWord">BLUE</div>
+<div class="box" id="colorBox"></div>
+<div class="feedback" id="feedback"></div>
+<div class="actions">
+<button class="btn pill" id="btnNo">❌ Not Match</button>
+<button class="btn pill primary" id="btnYes">✅ Match</button>
+</div>
+</div>
+<div id="menuBrand"><img alt="Colorinka" src="assets/branding/colorinka-logo.png"/></div>
+<div class="row center"><button class="btn" data-nav="homePage">🏠 Menu</button><button class="btn primary" id="btnRestart">🔁 Restart</button></div>
+</section>
+<!-- MASCOT GAME -->
+<section class="page" id="mascotPage">
+<div class="hud">
+<div>Level: <b id="levelM">1</b></div>
+<div>Time: <b id="timeM">0</b>s</div>
+<div>Score: <b id="scoreM">0</b></div>
+</div>
+<div id="menuBrand"><img alt="Colorinka" src="assets/branding/colorinka-logo.png"/></div>
+<div class="card playcard">
+<div class="gradient" id="promptMascot">LION</div>
+<div class="emoji" id="emojiBox">🦁</div>
+<div class="feedback" id="feedbackM"></div>
+<div class="actions">
+<button class="btn pill" id="btnNoM">❌ Not Match</button>
+<button class="btn pill primary" id="btnYesM">✅ Match</button>
+</div>
+</div>
+<div id="menuBrand"><img alt="Colorinka" src="assets/branding/colorinka-logo.png"/></div>
+<div class="row center"><button class="btn" data-nav="homePage">🏠 Menu</button><button class="btn primary" id="btnRestartM">🔁 Restart</button></div>
+</section>
+<footer class="footer"><small> — PWA • Offline • Shop • Settings</small></footer>
+<script defer="" src="game.js"></script>
+<script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('service-worker.js'))}</script>
+<div aria-hidden="true" id="ui-bg"></div>
+<script defer="" src="ui/menu_init.js"></script>
+<script defer="" src="ui/audio.js"></script>
+<script defer="" src="ui/particles.js"></script>
+<script defer="" src="ui/sfx.js"></script>
+<script defer="" src="ui/fx.js"></script>
+<script defer="" src="ui/advanced.js"></script>
+<script defer="" src="ui/shop.js"></script>
+<script defer="" src="ui/game-effects.js"></script>
+<script defer="" src="ui/progress.js"></script>
+<script defer="" src="ui/achievements.js"></script>
+<script defer="" src="ui/timer.js"></script>
+<div class="panel hidden" id="shopPanel"> <!--  UPGRADE -->
+<h3>Shop</h3>
+<button class="btn-secondary" id="btnShopClose">Close</button>
+</div>
+<script>
+/*  UPGRADE */
+window.addEventListener('load',()=>{
+  const el=document.getElementById('splashOverlay');
+  setTimeout(()=>{if(el){el.style.animation='fadeOut .5s ease forwards';setTimeout(()=>el.remove(),650)}},700);
+});
+</script>
+<script>
+/* KIDS PRO UPGRADE: splash animator */
+(function(){
+  const root = document.getElementById('splashOverlay');
+  if(root){
+    const colors = ['#FFD54F','#ffffff','#2ED5A2','#42A5F5'];
+    for(let i=0;i<36;i++){
+      const s=document.createElement('div');
+      s.className='star';
+      const c = colors[i%colors.length];
+      s.style.background=c;
+      const x = Math.random()*100, y=Math.random()*100;
+      s.style.left = x+'%'; s.style.top = y+'%';
+      const dx = (Math.random()*2-1)*120 + 'px';
+      const dy = (Math.random()*-160-40) + 'px';
+      s.style.setProperty('--dx', dx);
+      s.style.setProperty('--dy', dy);
+      const dur = 900 + Math.random()*1200;
+      s.style.animation = `starDrift ${dur}ms ease-out forwards ${Math.random()*800}ms`;
+      root.appendChild(s);
+    }
+    // Auto-hide splash
+    setTimeout(()=>{
+      root.style.transition='opacity .6s ease';
+      root.style.opacity='0';
+      setTimeout(()=> root.remove(), 700);
+    }, 2300);
+  }
+})();
+</script>
+<script>
+    /* KIDS PRO UPGRADE: splash hide & menu brand */
+    (function(){
+      function hideSplash(){
+        const el=document.getElementById('splashOverlay');
+        if(!el) return;
+        setTimeout(()=>{ el.style.transition='opacity .6s ease'; el.style.opacity='0';
+          setTimeout(()=>el.remove(),700);
+        }, 2000);
+      }
+      function isVisible(el){ return !!(el && el.offsetParent !== null); }
+      function updateMenuBrand(){
+        const brand = document.getElementById('menuBrand');
+        if(!brand) return;
+        const menuCandidates = ['#menu','.menu-screen','#main-menu','#home','.home-screen'];
+        let show=false;
+        for(const sel of menuCandidates){
+          const n = document.querySelector(sel);
+          if(n && (n.classList.contains('active') || isVisible(n))){ show=true; break; }
+        }
+        brand.style.display = show ? 'block' : 'none';
+      }
+      window.addEventListener('load', ()=>{ hideSplash(); updateMenuBrand(); });
+      const mo = new MutationObserver(updateMenuBrand);
+      mo.observe(document.body, {attributes:true, childList:true, subtree:true});
+      window.addEventListener('hashchange', updateMenuBrand);
+      document.addEventListener('click', e=>{
+        if(e.target.closest('[data-screen],[data-action="open-menu"]')){
+          setTimeout(updateMenuBrand, 50);
+        }
+      }, true);
+    })();
+    </script>
+<script>
+/* KIDS PRO CLEANUP: remove debug class label permanently */
+document.addEventListener("DOMContentLoaded", ()=>{
+  try {
+    const root = document.querySelector("#appRoot");
+    if (root) {
+      // remove textual class from DOM attributes so it never prints above
+      root.removeAttribute("class");
+    }
+  } catch(e){}
+});
+</script>
+<script>
+/* CHEVRONBUSTER: remove '>' text & pseudo-elements globally */
+(function(){
+  function killTextChevrons(root){
+    try{
+      const w=document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      const junk=[]; while(w.nextNode()){
+        const t=w.currentNode.nodeValue;
+        if(t && t.trim()==='>'){ junk.push(w.currentNode); }
+      }
+      junk.forEach(n=> n.parentNode && n.parentNode.removeChild(n));
+    }catch(e){}
+  }
+  function killPseudoChevrons(root){
+    try{
+      const all = root.querySelectorAll('*');
+      all.forEach(el=>{
+        const b=getComputedStyle(el,'::before').content;
+        const a=getComputedStyle(el,'::after').content;
+        if(b && (b.replaceAll('"','').trim()==='>' || b.replaceAll("'",'').trim()==='>')){
+          el.classList.add('nochev');
+        }
+        if(a && (a.replaceAll('"','').trim()==='>' || a.replaceAll("'",'').trim()==='>')){
+          el.classList.add('nochev');
+        }
+      });
+    }catch(e){}
+  }
+  function sweep(){
+    const root = document.body || document;
+    killTextChevrons(root);
+    killPseudoChevrons(root);
+  }
+  document.addEventListener('DOMContentLoaded', ()=>{
+    sweep();
+    document.body && (document.body.style.visibility='visible');
+  });
+  let tries=0; const iv=setInterval(()=>{ sweep(); if(++tries>10) clearInterval(iv); }, 200);
+  const mo=new MutationObserver(()=>sweep());
+  mo.observe(document.documentElement, {childList:true, subtree:true, attributes:true});
+  window.addEventListener('beforeunload',()=>mo.disconnect());
+})();
+</script>
+<style>
+/* CHEVRONBUSTER: neutralize pseudo content when flagged */
+.nochev::before, .nochev::after{ content:"" !important; }
+</style>
+<!-- LEVEL UP POPUP -->
+<div class="popup hidden" id="levelUpPopup">
+<div class="popup-content"><div class="cup">🏆</div>
+<h2 id="levelUpTitle">Level Up! 🎉</h2>
+<p>You reached Level <b id="levelNumber">1</b></p>
+<p>Reward: 🪙 <b id="levelReward">0</b></p>
+<div class="row center">
+<button class="btn primary glow" id="btnNextLevel">▶ Next Level</button>
+<button class="btn glow" id="btnBackMenu">🏠 Menu</button>
+</div>
+</div>
+</div>
+<!-- CONFETTI -->
+<div class="confetti hidden" id="confetti"></div>
+
+<section class="page" id="achievementsPage">
+<h2>Achievements</h2>
+<div class="ach-grid" id="achList"></div>
+<div class="row center"><button class="btn" data-nav="homePage">⬅ Back</button></div>
+</section>
+
+<section class="page" id="albumPage">
+<h2>Album</h2>
+<div class="sticker-grid" id="albumGrid"></div>
+<div class="row center"><button class="btn" data-nav="homePage">⬅ Back</button></div>
+</section>
+
+<!-- === End Overlay === -->
+<div id="endOverlay" class="kp-overlay hidden" aria-hidden="true" role="dialog">
+  <div class="kp-panel" role="document">
+    <h2 id="endTitle">Game Over</h2>
+    <p id="endDesc"></p>
+
+    <div id="endEmoji" class="kp-emoji" aria-hidden="true"></div>
+
+    <div class="actions">
+      <button id="retryBtn" class="btn">⟲ Retry</button>
+      <button id="menuBtn" class="btn" data-nav="homePage">🏠 Menu</button>
+    </div>
+  </div>
+</div>
+
+<script src="cordova.js"></script>
+<script src="game.js"></script>
+<script src="js/admob.js"></script>
+  <script src="ui/voice-pack.js"></script>
+</body>
+</html>
+<style>/* KIDS PRO UPGRADE */ .game-header,.header-bar{display:none!important}</style>

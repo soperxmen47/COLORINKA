@@ -1,0 +1,113 @@
+
+/* Mobile quality upgrades ++ */
+
+/* --- Base Reset --- */
+* { -webkit-tap-highlight-color: transparent; }
+html, body { touch-action: manipulation; margin:0; padding:0; min-height:100%; }
+body { font-family: system-ui, Segoe UI, Roboto, Ubuntu, 'Noto Sans', sans-serif; background:#071028; color:#ecf2ff; }
+
+:root { --hit: 48px; }
+
+/* --- Typography --- */
+h1 { font-size: clamp(22px, 4vw, 36px); font-weight:800; }
+h2 { font-size: clamp(18px, 3.6vw, 28px); font-weight:700; }
+p, .btn, label, select, input { font-size: clamp(14px, 3vw, 18px); }
+
+/* --- Buttons & Controls --- */
+button, .btn, .menu-btn, .select, input[type="range"] {
+  min-height: var(--hit);
+  padding: 12px 16px;
+  line-height: 1.1;
+  border-radius: 14px;
+}
+.menu-btn { font-weight:700; margin-bottom:12px; }
+
+/* --- Range sliders larger thumbs --- */
+input[type="range"] { height: 30px; }
+input[type="range"]::-webkit-slider-thumb { width: 28px; height: 28px; border-radius:50%; }
+input[type="range"]::-moz-range-thumb { width: 28px; height: 28px; border-radius:50%; }
+
+/* --- Top bar cleanup --- */
+@media (max-width:480px){
+  .topbar .coins { display:none; }
+  .brand-logo { width:32px; height:32px; }
+}
+
+/* --- Grid to column on mobile --- */
+@media (max-width:480px){
+  .grid2 { display:block; }
+  .card { padding:14px; margin-bottom:14px; }
+  .page { padding:14px; }
+}
+
+/* --- Safe-area notch support --- */
+@supports(padding:max(0px)){
+  .topbar{ padding-top:max(env(safe-area-inset-top),8px); }
+  body{ padding-bottom: env(safe-area-inset-bottom); }
+}
+
+/* --- Hit targets and noselect --- */
+.icon-btn,#btnMute{ padding:8px 12px; border-radius:12px; }
+.noselect,.menu,.page,.card,button,.btn{ -webkit-user-select:none; user-select:none; }
+
+/* --- Orientation hint --- */
+@media screen and (orientation:landscape) and (max-height:480px){
+  body::after{
+    content:"📱 Rotate for best view";
+    position:fixed; bottom:8px; left:50%; transform:translateX(-50%);
+    background:rgba(0,0,0,.6); color:#fff; padding:6px 12px; border-radius:12px;
+    font-size:14px; z-index:1000;
+  }
+}
+
+/* --- Reduced motion --- */
+@media (prefers-reduced-motion:reduce){
+  *{ animation:none!important; transition:none!important; }
+}
+
+/* --- Lazy load placeholder --- */
+img[data-src]{ opacity:0; transition:opacity .3s ease; }
+img[data-src].loaded{ opacity:1; }
+
+/* --- Performance: promote to own layer for smoother animations --- */
+.anim, .card, .menu-btn, .btn { will-change: transform; }
+
+
+/* v1.1 Level Popup + Confetti */
+.popup{position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;z-index:1000}
+.popup.hidden{display:none}
+.popup-content{background:#0b173b;color:#ecf2ff;padding:18px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.15);text-align:center;max-width:340px;width:90%;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.popup .btn{margin:6px 8px}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:1200;overflow:hidden}
+.confetti.hidden{display:none}
+.confetti .p{position:absolute;width:10px;height:14px;opacity:.9;animation:fall 900ms linear forwards,spin 900ms linear forwards}
+@keyframes fall{from{transform:translateY(-20vh)}to{transform:translateY(120vh)}}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.level-badge{margin-left:8px;padding:4px 8px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);font-size:12px}
+
+
+/* v1.2.0 – Professional LevelUp UI */
+.popup{backdrop-filter: blur(8px);}
+.popup-content{
+  background: radial-gradient(120% 120% at 30% 10%, rgba(255,255,255,.12), rgba(0,0,0,.25) 60%),
+              linear-gradient(140deg, rgba(37,99,235,.35), rgba(168,85,247,.25));
+  border: 1px solid rgba(255,255,255,.25);
+  box-shadow: 0 16px 40px rgba(0,0,0,.45);
+  transform: scale(.92);
+  animation: popin .22s ease-out forwards;
+}
+.popup-content h2{ font-size: 22px; letter-spacing:.3px; margin: 8px 0 6px }
+.popup-content .sub{ opacity:.9; margin: 0 0 10px }
+.cup{ font-size: 42px; margin-bottom: 6px; filter: drop-shadow(0 3px 8px rgba(0,0,0,.35)); }
+.btn.glow{
+  background: linear-gradient(135deg, #2563eb, #8b5cf6);
+  color:#fff; border:none; border-radius:14px;
+  box-shadow: 0 8px 18px rgba(0,0,0,.25);
+  transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+}
+.btn.glow:hover{ transform: translateY(-1px) }
+.btn.glow:active{ transform: translateY(1px) scale(.98) }
+@keyframes popin{ to{ transform: scale(1) } }
+
+/* Confetti tweaks: sizes & rotations */
+.confetti .p{ width: 10px; height: 16px; border-radius: 2px; }

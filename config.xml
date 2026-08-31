@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='utf-8'?>
+<widget id="com.mphamed.colorinka" version="1.0.4"
+        xmlns="http://www.w3.org/ns/widgets"
+        xmlns:cdv="http://cordova.apache.org/ns/1.0">
+
+  <!-- versionCode -->
+  <preference name="android-versionCode" value="10004" />
+
+  <name>colorinka</name>
+  <description>colorinka - colors / mascots game.</description>
+  <author email="mogamed94@gmail.com">Mohamed Bnk</author>
+
+  <!-- entry point -->
+  <content src="index.html" />
+
+  <!-- permissions -->
+  <allow-navigation href="*" />
+  <access origin="*" />
+  <allow-intent href="market:*" />
+
+  <!-- basic prefs -->
+  <preference name="Fullscreen" value="true" />
+  <preference name="Orientation" value="portrait" />
+  <preference name="AndroidXEnabled" value="true" />
+  <preference name="MediaPlaybackRequiresUserGesture" value="false" />
+
+  <!-- AdMob App ID -->
+  <preference name="com.google.android.gms.ads.APPLICATION_ID" value="ca-app-pub-3630800191137815~5481627979" />
+
+<!-- Android 12+ Splashscreen -->
+<platform name="android">
+  <preference name="AndroidWindowSplashScreenAnimatedIcon" value="@drawable/splash" />
+  <preference name="AndroidWindowSplashScreenBackgroundColor" value="#F7C62F" />
+
+  <!-- كيضُمّن splash.png داخل res/drawable-nodpi -->
+  <resource-file src="resources/splash.png"
+                 target="app/src/main/res/drawable-nodpi/splash.png" />
+</platform>
+
+  <!-- (اختياري) تحكم في سلوك سبلّاش داخل الويبفيو -->
+  <preference name="AutoHideSplashScreen" value="true" />
+  <preference name="SplashScreenDelay" value="300" />
+
+  <!-- ✅ App Icon -->
+  <icon src="resources/icon.png" />
+
+  <!-- Plugins -->
+  <plugin name="admob-plus-cordova" spec="latest" />
+  <plugin name="cordova-plugin-statusbar" spec="^3.0.0" />
+  <plugin name="cordova-plugin-tts" spec="0.2.3" />
+
+</widget>

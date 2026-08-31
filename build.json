@@ -1,0 +1,11 @@
+{
+  "android": {
+    "release": {
+      "keystore": "colorinka-release.keystore",
+      "storePassword": "reda123$",
+      "alias": "colorinka",
+      "password": "reda123$",
+      "keystoreType": "jks"
+    }
+  }
+}

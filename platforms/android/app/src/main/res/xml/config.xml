@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='utf-8'?>
+<widget id="com.mphamed.colorinka" version="1.0.4" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0">
+    <feature name="AdMob">
+        <param name="android-package" value="admob.plus.cordova.AdMob" />
+    </feature>
+    <feature name="StatusBar">
+        <param name="android-package" value="org.apache.cordova.statusbar.StatusBar" />
+        <param name="onload" value="true" />
+    </feature>
+    <feature name="TTS">
+        <param name="android-package" value="com.wordsbaking.cordova.tts.TTS" />
+        <param name="onload" value="true" />
+    </feature>
+    <name>colorinka</name>
+    <description>colorinka - colors / mascots game.</description>
+    <author email="mogamed94@gmail.com">Mohamed Bnk</author>
+    <content src="index.html" />
+    <allow-navigation href="*" />
+    <access origin="*" />
+    <allow-intent href="market:*" />
+    <icon src="resources/icon.png" />
+    <resource-file src="resources/splash.png" target="app/src/main/res/drawable-nodpi/splash.png" />
+    <preference name="loglevel" value="DEBUG" />
+    <preference name="StatusBarOverlaysWebView" value="true" />
+    <preference name="android-versionCode" value="10004" />
+    <preference name="Fullscreen" value="true" />
+    <preference name="Orientation" value="portrait" />
+    <preference name="AndroidXEnabled" value="true" />
+    <preference name="MediaPlaybackRequiresUserGesture" value="false" />
+    <preference name="com.google.android.gms.ads.APPLICATION_ID" value="ca-app-pub-3630800191137815~5481627979" />
+    <preference name="AutoHideSplashScreen" value="true" />
+    <preference name="SplashScreenDelay" value="300" />
+    <preference name="AndroidWindowSplashScreenAnimatedIcon" value="@drawable/splash" />
+    <preference name="AndroidWindowSplashScreenBackgroundColor" value="#F7C62F" />
+</widget>

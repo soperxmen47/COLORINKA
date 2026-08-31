@@ -1,0 +1,113 @@
+
+/* ui/fx.css — visual effects */
+@keyframes kp-shake {
+  0%,100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}
+.kp-wrong { animation: kp-shake .38s ease; }
+
+.kp-burst { position: absolute; pointer-events: none; left: 50%; top: 50%; transform: translate(-50%,-50%); }
+.kp-burst .p {
+  position: absolute; width: 10px; height: 10px; border-radius: 50%;
+  filter: drop-shadow(0 4px 18px rgba(255,255,255,.45));
+  animation: kp-pop 900ms ease forwards;
+}
+@keyframes kp-pop {
+  0% { transform: translate(0,0) scale(.2); opacity: 1; }
+  70% { opacity: .9; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(1.6); opacity: 0; }
+}
+
+.kp-score-bump { animation: kp-bump .35s ease; }
+@keyframes kp-bump { 0%{transform:scale(1)} 40%{transform:scale(1.25)} 100%{transform:scale(1)} }
+
+.hidden{display:none!important;} /* Colorinka UPGRADE */
+
+
+/* v1.4.0 Gamified UI */
+.ach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;padding:8px}
+.ach-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:12px;backdrop-filter:blur(6px)}
+.ach-card.locked{opacity:.6;filter:grayscale(.2)}
+.ach-card .title{font-weight:700;margin-bottom:4px}
+.ach-card .desc{opacity:.9;font-size:.9rem}
+.ach-card .badge{font-size:24px;margin-bottom:8px}
+.sticker-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:10px}
+.sticker{height:96px;display:flex;align-items:center;justify-content:center;border-radius:16px;border:1px dashed rgba(255,255,255,.2)}
+.sticker.locked{opacity:.4}
+.sticker.unlocked{background:rgba(34,197,94,.12);border-style:solid}
+.sticker .emoji{font-size:34px}
+
+
+/* v1.4.1 Stickers+ */
+.sticker-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:12px}
+.sticker{width:120px;height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border-radius:16px;border:2px dashed rgba(255,255,255,.3)}
+.sticker .emoji{font-size:50px;line-height:1}
+.sticker .name{margin-top:6px;font-size:14px;opacity:.95}
+.sticker.locked{opacity:.45;filter:grayscale(.85)}
+.sticker.unlocked{background:rgba(34,197,94,.15);border-style:solid}
+
+
+/* === v1.4.1 UI: Big Square Choice Buttons (Color + Mascot) === */
+#btnYes, #btnNo, #btnYesM, #btnNoM{
+  width:140px; height:140px;
+  border-radius:16px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;
+  font-weight:800; font-size:22px; letter-spacing:.3px;
+  border:1px solid rgba(255,255,255,.15);
+  box-shadow:0 10px 26px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.12);
+  backdrop-filter:blur(6px);
+  transition:transform .12s ease, box-shadow .2s ease, filter .2s ease;
+}
+#btnYes, #btnYesM{ background:linear-gradient(180deg, rgba(34,197,94,.92), rgba(22,163,74,.98)); }
+#btnNo,  #btnNoM { background:linear-gradient(180deg, rgba(244,63,94,.92), rgba(225,29,72,.98)); }
+#btnYes::before, #btnYesM::before{ content:"✔"; font-size:36px; line-height:1; }
+#btnNo::before,  #btnNoM::before { content:"✖"; font-size:36px; line-height:1; }
+#btnYes:hover, #btnYesM:hover, #btnNo:hover, #btnNoM:hover{ filter:brightness(1.06); }
+#btnYes:active, #btnYesM:active, #btnNo:active, #btnNoM:active{ transform:scale(.965); }
+#btnYes[data-correct="1"], #btnYesM[data-correct="1"]{
+  box-shadow:0 0 0 3px rgba(34,197,94,.45), 0 12px 28px rgba(0,0,0,.28);
+}
+/* container layout */
+#colorPage .buttons, #mascotPage .buttons, .btn-row, .choice-area{
+  display:flex; justify-content:center; gap:18px; flex-wrap:wrap;
+}
+@media (max-width:480px){
+  #btnYes, #btnNo, #btnYesM, #btnNoM{ width:120px; height:120px; font-size:20px; }
+  #btnYes::before, #btnYesM::before, #btnNo::before, #btnNoM::before{ font-size:32px; }
+}
+
+
+/* === v1.4.1b Feedback Styles === */
+#feedback, #feedbackM {
+  font-weight: 900;
+  font-size: 28px;
+  text-align: center;
+  margin-top: 14px;
+  min-height: 42px;
+  transition: transform .25s ease, opacity .25s ease;
+}
+#feedback.correct, #feedbackM.correct {
+  color: #22c55e;
+  text-shadow: 0 0 12px rgba(34,197,94,.7), 0 0 20px rgba(34,197,94,.5);
+  animation: fbCorrect .6s ease;
+}
+#feedback.wrong, #feedbackM.wrong {
+  color: #ef4444;
+  text-shadow: 0 0 12px rgba(239,68,68,.7), 0 0 20px rgba(239,68,68,.5);
+  animation: fbWrong .6s ease;
+}
+@keyframes fbCorrect {
+  0%{transform:scale(.8);opacity:0;}
+  40%{transform:scale(1.25);opacity:1;}
+  100%{transform:scale(1);}
+}
+@keyframes fbWrong {
+  0%{transform:scale(1.2) rotate(3deg);opacity:0;}
+  30%{transform:scale(1) rotate(-3deg);opacity:1;}
+  60%{transform:scale(1.05) rotate(2deg);}
+  100%{transform:scale(1) rotate(0);}
+}
